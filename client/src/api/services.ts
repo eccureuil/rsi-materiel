@@ -348,6 +348,44 @@ export function urlPdfInventaire(filtres: FiltresPdfInventaire = {}): string {
 export function urlPdfFicheIntervention(num: string): string {
   return urlApi(`/exports/interventions/${encodeURIComponent(num)}/pdf`);
 }
+
+function urlExport<T extends object>(chemin: string, filtres: T): string {
+  const params = new URLSearchParams();
+  for (const [cle, valeur] of Object.entries(filtres)) {
+    if (valeur === undefined || valeur === null) continue;
+    const texte = String(valeur).trim();
+    if (texte) params.set(cle, texte);
+  }
+  const query = params.toString();
+  return urlApi(`${chemin}${query ? `?${query}` : ''}`);
+}
+
+export function urlCsvMateriels(filtres: FiltresPdfInventaire = {}): string {
+  return urlExport('/exports/materiels/csv', filtres);
+}
+
+export interface FiltresExportIncidents {
+  q?: string;
+  statut_incident?: string;
+  degre_urgence?: string;
+  code_materiel?: string;
+}
+
+export function urlCsvIncidents(filtres: FiltresExportIncidents = {}): string {
+  return urlExport('/exports/incidents/csv', filtres);
+}
+
+export interface FiltresExportPieces {
+  q?: string;
+  sous_seuil?: boolean;
+}
+
+export function urlCsvPieces(filtres: FiltresExportPieces = {}): string {
+  return urlExport('/exports/pieces/csv', {
+    q: filtres.q,
+    sous_seuil: filtres.sous_seuil ? 'true' : undefined,
+  });
+}
 // ---------- Historique ----------
 import type {
   FiltresHistoriqueGlobal,

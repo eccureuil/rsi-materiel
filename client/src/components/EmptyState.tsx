@@ -30,7 +30,7 @@ export default function EmptyState({
     <div
       role="status"
       aria-live="polite"
-      className="rsi-fade-in relative flex flex-col items-center justify-center overflow-hidden px-6 py-16 text-center"
+      className="rsi-fade-in relative flex flex-col items-center justify-center overflow-hidden px-4 py-10 text-center sm:px-6 sm:py-16"
     >
       <div
         aria-hidden="true"

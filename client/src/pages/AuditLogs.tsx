@@ -78,7 +78,7 @@ export default function AuditLogs() {
 
   return (
     <div className="space-y-4">
-      <div className="flex items-center justify-between">
+      <div className="flex flex-wrap items-center justify-between gap-3">
         <h1 className="text-2xl font-semibold text-slate-900">Journal d'audit</h1>
         <p className="text-sm text-slate-500">
           {logsFiltres.length} / {logs.length} entree(s) affichee(s) - {total} au total

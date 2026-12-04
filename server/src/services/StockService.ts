@@ -46,8 +46,8 @@ export class StockService {
   }
 
   async creer(dto: CreatePieceDto): Promise<Piece> {
-    await this.stock.create(dto);
-    return this.obtenir(dto.ref_piece);
+    const ref = await this.stock.create(dto);
+    return this.obtenir(ref);
   }
 
   async modifier(ref: string, dto: UpdatePieceDto): Promise<Piece> {

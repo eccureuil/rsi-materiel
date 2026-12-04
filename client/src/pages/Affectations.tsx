@@ -266,7 +266,7 @@ export default function Affectations() {
 
   return (
     <div className="space-y-4">
-      <div className="flex items-center justify-between">
+      <div className="flex flex-wrap items-center justify-between gap-3">
         <h1 className="text-2xl font-semibold text-slate-900">Affectations et mouvements</h1>
         <BoutonCreation libelle="Nouveau mouvement" onClick={() => void ouvrirCreation()} />
       </div>
@@ -353,8 +353,8 @@ export default function Affectations() {
                           href={urlPdfBonNum(a.num_bon)}
                           target="_blank"
                           rel="noopener noreferrer"
-                          libelle={`Ouvrir le bon ${a.num_bon}`}
-                          icone="voir"
+                          libelle={`Ouvrir le bon PDF ${a.num_bon}`}
+                          icone="pdf"
                         />
                         <span className="font-mono text-[10px] text-slate-400">{a.num_bon}</span>
                       </div>

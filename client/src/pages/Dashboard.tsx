@@ -203,7 +203,7 @@ export default function Dashboard() {
                     <p className="mb-3 text-[11px] font-semibold uppercase tracking-wide text-slate-500">
                       Par catégorie
                     </p>
-                    <div className="grid grid-cols-2 gap-3">
+                    <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
                       {CATEGORIES.map((c) => {
                         const n = stats.materiels.par_categorie[c];
                         const pct = Math.round((n / totalMateriels) * 100);
@@ -248,7 +248,7 @@ export default function Dashboard() {
               <Squelette lignes={4} />
             ) : (
               <>
-                <div className="grid grid-cols-2 gap-2">
+                <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
                   {URGENCES.map((u) => {
                     const c = COULEUR_URGENCE[u];
                     return (
@@ -468,7 +468,7 @@ export default function Dashboard() {
               <Squelette lignes={3} />
             ) : (
               <>
-                <div className="grid grid-cols-3 gap-2">
+                <div className="grid grid-cols-3 gap-1.5 sm:gap-2">
                   <MiniStat label="Réf." valeur={stats.stock.total_references} accent="text-slate-900" />
                   <MiniStat label="Alerte" valeur={stats.stock.en_alerte} accent="text-amber-600" />
                   <MiniStat label="Rupture" valeur={stats.stock.en_rupture} accent="text-red-600" />
@@ -685,11 +685,11 @@ function Squelette({ lignes }: { lignes: number }) {
 function GraphiqueBarres({ data }: { data: { mois: string; total: number }[] }) {
   const max = Math.max(1, ...data.map((d) => d.total));
   return (
-    <div className="flex h-48 items-end gap-2 overflow-x-auto pb-1">
+    <div className="flex h-40 items-end gap-1.5 overflow-x-auto pb-1 sm:h-48 sm:gap-2">
       {data.map((d) => {
         const h = Math.round((d.total / max) * 100);
         return (
-          <div key={d.mois} className="group flex min-w-10 flex-1 flex-col items-center gap-1"
+          <div key={d.mois} className="group flex min-w-8 flex-1 flex-col items-center gap-1 sm:min-w-10"
             title={`${d.mois} : ${d.total}`}>
             <span className="text-[10px] font-semibold text-slate-500">{d.total}</span>
             <div className="flex w-full flex-1 items-end">

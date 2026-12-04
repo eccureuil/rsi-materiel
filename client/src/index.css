@@ -11,7 +11,7 @@
     height: 100%;
   }
   body {
-    @apply bg-slate-50 text-slate-800 antialiased;
+    @apply overflow-x-hidden bg-slate-50 text-slate-800 antialiased;
     font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
   }
 }
@@ -29,7 +29,7 @@
 }
 
 @utility btn-secondary {
-  @apply btn bg-slate-200 text-slate-800 hover:bg-slate-300;
+  @apply btn bg-sky-50 text-asecna-bleu shadow-sm ring-1 ring-inset ring-sky-200 hover:bg-sky-100 hover:text-asecna-clair hover:ring-asecna-bleu/30;
 }
 
 @utility btn-danger {
@@ -61,27 +61,27 @@
 }
 
 @utility btn-table {
-  @apply inline-flex items-center justify-center gap-1.5 rounded-md px-2.5 py-1.5 text-xs font-medium transition-colors disabled:cursor-not-allowed disabled:opacity-50;
+  @apply inline-flex items-center justify-center gap-1.5 rounded-md px-2.5 py-1.5 text-xs font-medium shadow-sm ring-1 ring-inset ring-slate-200 transition-colors disabled:cursor-not-allowed disabled:opacity-50;
 }
 
 @utility btn-table-primary {
-  @apply btn-table bg-asecna-bleu text-white hover:bg-asecna-clair;
+  @apply btn-table bg-asecna-bleu text-white ring-asecna-bleu/40 hover:bg-asecna-clair;
 }
 
 @utility btn-table-secondary {
-  @apply btn-table bg-slate-100 text-slate-700 hover:bg-slate-200;
+  @apply btn-table bg-white text-slate-600 ring-slate-300 hover:bg-slate-100 hover:text-slate-900;
 }
 
 @utility btn-table-danger {
-  @apply btn-table bg-red-50 text-red-700 hover:bg-red-100;
+  @apply btn-table bg-red-50 text-red-700 ring-red-200 hover:bg-red-100;
 }
 
 @utility btn-table-warning {
-  @apply btn-table bg-amber-50 text-amber-700 hover:bg-amber-100;
+  @apply btn-table bg-amber-50 text-amber-700 ring-amber-200 hover:bg-amber-100;
 }
 
 @utility btn-table-success {
-  @apply btn-table bg-emerald-50 text-emerald-700 hover:bg-emerald-100;
+  @apply btn-table bg-emerald-50 text-emerald-700 ring-emerald-200 hover:bg-emerald-100;
 }
 
 @property --angle-bordure {

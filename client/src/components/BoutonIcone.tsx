@@ -5,6 +5,7 @@ export type VarianteIconeAction = 'primaire' | 'secondaire' | 'danger' | 'averti
 
 export type NomIconeAction =
   | 'voir'
+  | 'pdf'
   | 'detail'
   | 'modifier'
   | 'supprimer'
@@ -107,6 +108,25 @@ export function IconeAction({ nom }: { nom: NomIconeAction }) {
         <Svg>
           <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z" />
           <circle cx="12" cy="12" r="3" />
+        </Svg>
+      );
+    case 'pdf':
+      return (
+        <Svg>
+          <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z" />
+          <path d="M14 2v6h6" />
+          <text
+            x="12"
+            y="17.5"
+            textAnchor="middle"
+            fontSize="7"
+            fontWeight="700"
+            fontFamily="Arial, sans-serif"
+            fill="currentColor"
+            stroke="none"
+          >
+            PDF
+          </text>
         </Svg>
       );
     case 'detail':

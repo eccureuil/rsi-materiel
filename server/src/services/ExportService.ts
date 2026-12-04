@@ -20,6 +20,15 @@ function designation(marque: string | null, modele: string | null): string {
   return [marque, modele].filter((v): v is string => v !== null && v !== '').join(' ');
 }
 
+function formaterDateCsv(valeur: string | null): string | null {
+  if (!valeur) return valeur;
+  const parties = /^(\d{4})-(\d{2})-(\d{2})(?:[ T](\d{2}):(\d{2}))?/.exec(valeur);
+  if (!parties) return valeur;
+  const [, annee, mois, jour, heure, minute] = parties;
+  const date = `${jour}/${mois}/${annee}`;
+  return heure && minute ? `'${date} ${heure}:${minute}` : `'${date}`;
+}
+
 export class ExportService {
   constructor(
     private readonly materiels: MaterielRepository,
@@ -40,7 +49,7 @@ export class ExportService {
         { entete: "Type d'équipement", valeur: (m) => m.type_equipement },
         { entete: 'Système aviation', valeur: (m) => m.systeme_aviation },
         { entete: 'Statut', valeur: (m) => m.statut_materiel },
-        { entete: "Date d'acquisition", valeur: (m) => m.date_acquisition },
+        { entete: "Date d'acquisition", valeur: (m) => formaterDateCsv(m.date_acquisition) },
         { entete: 'Service', valeur: (m) => m.nom_service },
         { entete: 'Code bureau', valeur: (m) => m.code_bureau },
         { entete: 'Ville', valeur: (m) => m.ville },
@@ -70,7 +79,7 @@ export class ExportService {
         { entete: 'Service', valeur: (i) => i.nom_service },
         { entete: 'Déclarant', valeur: (i) => `${i.declarant_prenom} ${i.declarant_nom}` },
         { entete: 'Matricule déclarant', valeur: (i) => i.matricule_declarant },
-        { entete: 'Date de déclaration', valeur: (i) => i.date_declaration },
+        { entete: 'Date de déclaration', valeur: (i) => formaterDateCsv(i.date_declaration) },
         { entete: 'Urgence', valeur: (i) => i.degre_urgence },
         { entete: 'Statut', valeur: (i) => i.statut_incident },
         { entete: 'Symptômes', valeur: (i) => i.symptomes },

@@ -35,7 +35,7 @@ export default function Login() {
   };
 
   return (
-    <div className="relative flex min-h-full items-center justify-center overflow-hidden bg-gradient-to-br from-asecna-bleu via-asecna-clair to-asecna-bleu p-4">
+    <div className="relative flex min-h-full items-center justify-center overflow-hidden bg-linear-to-br from-asecna-bleu via-asecna-clair to-asecna-bleu p-4">
       <div
         aria-hidden="true"
         className="rsi-login-glow pointer-events-none absolute -left-24 -top-24 h-72 w-72 rounded-full bg-asecna-or/20 blur-3xl"
@@ -46,13 +46,13 @@ export default function Login() {
       />
 
       <div className="rsi-login-card w-full max-w-md overflow-hidden rounded-2xl bg-white shadow-2xl ring-1 ring-white/30">
-        <div aria-hidden="true" className="h-1.5 bg-gradient-to-r from-asecna-or via-asecna-or to-asecna-bleu" />
-        <div className="p-8">
+        <div aria-hidden="true" className="h-1.5 bg-linear-to-br from-asecna-or via-asecna-or to-asecna-bleu" />
+        <div className="p-5 sm:p-8">
           <div className="mb-6 text-center">
             <div className="rsi-login-logo mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-full bg-white p-2 shadow-md ring-1 ring-slate-200/80">
               <img src="/logo_asecna.png" alt="Logo ASECNA" className="h-full w-full object-contain" />
             </div>
-            <h1 className="text-2xl font-semibold tracking-tight text-slate-900">RSI — ASECNA Madagascar</h1>
+            <h1 className="text-xl font-semibold tracking-tight text-slate-900 sm:text-2xl">RSI — ASECNA Madagascar</h1>
             <p className="mt-1.5 text-sm text-slate-500">Gestion des matériels et de la maintenance</p>
           </div>
 
@@ -115,10 +115,6 @@ export default function Login() {
               </button>
             </div>
           </form>
-
-          <div className="rsi-login-item rsi-login-delay-4 mt-6 rounded-lg bg-slate-50 px-3 py-2 text-center text-xs text-slate-500 ring-1 ring-slate-100">
-            <span className="font-medium text-slate-600">Comptes de test :</span> ADM001 / CAD001 / CAD002
-          </div>
         </div>
       </div>
     </div>

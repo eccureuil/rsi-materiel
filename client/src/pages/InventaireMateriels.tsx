@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useState, type FormEvent } from 'react';
 import {
   creerLocalisation, creerMateriel, listerLocalisations, listerMateriels, modifierMateriel,
-  supprimerMateriel, urlPdfInventaire,
+  supprimerMateriel, urlCsvMateriels, urlPdfInventaire,
 } from '@/api/services';
 import { extraireMessageErreur } from '@/api/client';
 import { useToast } from '@/components/Toast';
@@ -364,7 +364,21 @@ export default function InventaireMateriels() {
     <div className="space-y-4">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <h1 className="text-2xl font-semibold text-slate-900">Inventaire des matériels</h1>
-        <div className="flex items-center gap-2">
+        <div className="flex flex-wrap items-center gap-2">
+          <a
+            href={urlCsvMateriels({
+              q,
+              type_categorie: filtreCategorie,
+              statut_materiel: filtreStatut,
+              id_localisation: filtreLocalisation,
+            })}
+            className="btn-secondary"
+            aria-label="Télécharger l’inventaire au format CSV"
+            title="Télécharger l’inventaire au format CSV"
+          >
+            <IconeAction nom="telecharger" />
+            Exporter CSV
+          </a>
           <LienExterneIcone
             href={urlPdfInventaire({
               q,
@@ -375,7 +389,7 @@ export default function InventaireMateriels() {
             target="_blank"
             rel="noopener noreferrer"
             libelle="Ouvrir l’aperçu PDF de l’inventaire"
-            icone="voir"
+            icone="pdf"
             variante="primaire"
           />
           <BoutonCreation libelle="Nouveau matériel" onClick={ouvrirCreation} />
@@ -486,7 +500,7 @@ export default function InventaireMateriels() {
                         {menuActions?.code === m.code_materiel && (
                           <div
                             role="menu"
-                            className="fixed z-50 w-56 overflow-hidden rounded-xl border border-slate-200 bg-white p-1.5 shadow-xl shadow-slate-900/10"
+                            className="fixed z-50 w-56 max-w-[calc(100vw-1rem)] overflow-hidden rounded-xl border border-slate-200 bg-white p-1.5 shadow-xl shadow-slate-900/10"
                             style={{ top: menuActions.top, left: menuActions.left }}
                           >
                             <Link

@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useState, type FormEvent } from 'react';
 import {
   ajusterPiece, approvisionnerPiece, creerPiece, listerPieces,
-  modifierPiece, supprimerPiece,
+  modifierPiece, supprimerPiece, urlCsvPieces,
 } from '@/api/services';
 import { extraireMessageErreur } from '@/api/client';
 import { useToast } from '@/components/Toast';
@@ -17,17 +17,16 @@ import type { Piece, PieceInput } from '@/types/api';
 import { useDebounce } from '@/hooks/useDebounce';
 import { useSearchParams } from 'react-router-dom';
 import { SkeletonTableau } from '@/components/Skeleton';
-import { BoutonIcone } from '@/components/BoutonIcone';
+import { BoutonIcone, IconeAction } from '@/components/BoutonIcone';
 import EmptyState, { IconesEmpty } from '@/components/EmptyState';
 import { EnteteTableau, Tableau } from '@/components/Tableau';
 
 interface Formulaire {
-  ref_piece: string;
   designation: string;
   quantite_en_stock: string;
   seuil_minimum: string;
 }
-const FORM_VIDE: Formulaire = { ref_piece: '', designation: '', quantite_en_stock: '0', seuil_minimum: '0' };
+const FORM_VIDE: Formulaire = { designation: '', quantite_en_stock: '0', seuil_minimum: '0' };
 
 type ModalType = 'creation' | 'edition' | 'appro' | 'ajust' | null;
 
@@ -95,7 +94,6 @@ export default function StockPieces() {
   const ouvrirEdition = (p: Piece) => {
     setCible(p);
     setForm({
-      ref_piece: p.ref_piece,
       designation: p.designation,
       quantite_en_stock: String(p.quantite_en_stock),
       seuil_minimum: String(p.seuil_minimum),
@@ -112,13 +110,12 @@ export default function StockPieces() {
     e.preventDefault(); setEnvoi(true);
     try {
       const input: PieceInput = {
-        ref_piece: form.ref_piece.trim(),
         designation: form.designation.trim(),
         quantite_en_stock: Number(form.quantite_en_stock),
         seuil_minimum: Number(form.seuil_minimum),
       };
-      await creerPiece(input);
-      toast.succes('Pièce créée', `${input.ref_piece} a été ajoutée au stock.`);
+      const piece = await creerPiece(input);
+      toast.succes('Pièce créée', `${piece.ref_piece} a été ajoutée au stock.`);
       fermer(); await charger();
     } catch (err) { toast.erreur('Création refusée', extraireMessageErreur(err)); }
     finally { setEnvoi(false); }
@@ -180,9 +177,20 @@ export default function StockPieces() {
 
   return (
     <div className="space-y-4">
-      <div className="flex items-center justify-between">
+      <div className="flex flex-wrap items-center justify-between gap-3">
         <h1 className="text-2xl font-semibold text-slate-900">Stock de pièces</h1>
-        <BoutonCreation libelle="Nouvelle pièce" onClick={ouvrirCreation} />
+        <div className="flex flex-wrap items-center gap-2">
+          <a
+            href={urlCsvPieces({ q, sous_seuil: sousSeuil })}
+            className="btn-secondary"
+            aria-label="Télécharger le stock des pièces au format CSV"
+            title="Télécharger le stock des pièces au format CSV"
+          >
+            <IconeAction nom="telecharger" />
+            Exporter CSV
+          </a>
+          <BoutonCreation libelle="Nouvelle pièce" onClick={ouvrirCreation} />
+        </div>
       </div>
 
       <div className="card overflow-hidden">
@@ -275,13 +283,9 @@ export default function StockPieces() {
         <form id="form-piece-creation" onSubmit={soumettreCreation} className="space-y-5">
           <SectionFormulaire
             titre="Pièce"
-            description="Renseignez les informations de base et les seuils de suivi du stock."
+            description="La référence est générée automatiquement. Renseignez les informations de base et les seuils de suivi du stock."
           >
             <FormGrid>
-              <Champ label="Référence" requis>
-                <Input required value={form.ref_piece}
-                  onChange={(e) => setForm({ ...form, ref_piece: e.target.value })} />
-              </Champ>
               <Champ label="Quantité initiale" requis>
                 <Input type="number" min={0} required value={form.quantite_en_stock}
                   onChange={(e) => setForm({ ...form, quantite_en_stock: e.target.value })} />

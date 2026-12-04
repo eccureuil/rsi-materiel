@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useState, type FormEvent, type ReactNode } from 'react';
 import {
   cloturerIncident, declarerIncident, intervenirIncident,
-  listerIncidents, obtenirIncident, obtenirMateriel, rejeterIncident, urlPdfFicheIntervention,
+  listerIncidents, obtenirIncident, obtenirMateriel, rejeterIncident, urlCsvIncidents, urlPdfFicheIntervention,
 } from '@/api/services';
 import { extraireMessageErreur } from '@/api/client';
 import { useNavigate, useSearchParams } from 'react-router-dom';
@@ -15,7 +15,7 @@ import Pagination from '@/components/Pagination';
 import Badge from '@/components/Badge';
 import EmptyState, { IconesEmpty } from '@/components/EmptyState';
 import SelecteurMateriel from '@/components/SelecteurMateriel';
-import { BoutonIcone, LienExterneIcone } from '@/components/BoutonIcone';
+import { BoutonIcone, IconeAction, LienExterneIcone } from '@/components/BoutonIcone';
 import { SkeletonTableau } from '@/components/Skeleton';
 import { EnteteTableau, Tableau } from '@/components/Tableau';
 import {
@@ -336,9 +336,24 @@ export default function DeclarationsPannes() {
 
   return (
     <div className="space-y-4">
-      <div className="flex items-center justify-between">
+      <div className="flex flex-wrap items-center justify-between gap-3">
         <h1 className="text-2xl font-semibold text-slate-900">Declarations de pannes</h1>
-        <BoutonCreation libelle="Déclarer une panne" onClick={ouvrirDeclaration} />
+        <div className="flex flex-wrap items-center gap-2">
+          <a
+            href={urlCsvIncidents({
+              q,
+              statut_incident: filtreStatut,
+              degre_urgence: filtreUrgence,
+            })}
+            className="btn-secondary"
+            aria-label="Télécharger les incidents au format CSV"
+            title="Télécharger les incidents au format CSV"
+          >
+            <IconeAction nom="telecharger" />
+            Exporter CSV
+          </a>
+          <BoutonCreation libelle="Déclarer une panne" onClick={ouvrirDeclaration} />
+        </div>
       </div>
 
       <div className="card">
@@ -564,7 +579,7 @@ export default function DeclarationsPannes() {
                             target="_blank"
                             rel="noopener noreferrer"
                             libelle={`Ouvrir la fiche PDF ${intervention.num_intervention}`}
-                            icone="voir"
+                            icone="pdf"
                           />
                         </div>
                       </div>

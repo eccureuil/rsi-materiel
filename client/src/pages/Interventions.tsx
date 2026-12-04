@@ -41,7 +41,6 @@ const LIBELLE_STATUT_MATERIEL: Record<StatutMateriel, string> = {
 };
 
 const FORM_PIECE_VIDE = {
-  ref_piece: '',
   designation: '',
   quantite_en_stock: '0',
   seuil_minimum: '0',
@@ -326,7 +325,6 @@ export default function Interventions() {
     setEnvoi(true);
     try {
       const piece = await creerPiece({
-        ref_piece: formPiece.ref_piece.trim(),
         designation: formPiece.designation.trim(),
         quantite_en_stock: Number(formPiece.quantite_en_stock),
         seuil_minimum: Number(formPiece.seuil_minimum),
@@ -362,7 +360,7 @@ export default function Interventions() {
 
   return (
     <div className="space-y-4">
-      <div className="flex items-center justify-between">
+      <div className="flex flex-wrap items-center justify-between gap-3">
         <h1 className="text-2xl font-semibold text-slate-900">Interventions</h1>
       </div>
 
@@ -521,7 +519,7 @@ export default function Interventions() {
                 target="_blank"
                 rel="noopener noreferrer"
                 libelle={`Ouvrir la fiche PDF ${fiche.num_intervention}`}
-                icone="voir"
+                icone="pdf"
               />
             </div>
 
@@ -719,16 +717,9 @@ export default function Interventions() {
 
                   {creationPieceOuverte && (
                     <form onSubmit={creerPieceDansFiche} className="mt-3 grid gap-3 border-t border-slate-200 pt-3 sm:grid-cols-2">
-                      <Champ label="Référence" requis>
-                        <Input
-                          required
-                          maxLength={30}
-                          pattern="[A-Za-z0-9._-]+"
-                          title="1 à 30 caractères : lettres, chiffres, . _ -"
-                          value={formPiece.ref_piece}
-                          onChange={(e) => setFormPiece({ ...formPiece, ref_piece: e.target.value })}
-                        />
-                      </Champ>
+                      <p className="text-xs text-slate-500 sm:col-span-2">
+                        La référence sera générée automatiquement.
+                      </p>
                       <Champ label="Désignation" requis>
                         <Input
                           required

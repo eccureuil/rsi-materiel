@@ -3,7 +3,11 @@ import { useAuth } from '@/context/AuthContext';
 import { useConfirm } from '@/components/ConfirmDialog';
 import { libelleRole } from '@/utils/roles';
 
-export default function Navbar() {
+interface Props {
+  onMenuClick: () => void;
+}
+
+export default function Navbar({ onMenuClick }: Props) {
   const { user, logout } = useAuth();
   const navigate = useNavigate();
   const { confirmer } = useConfirm();
@@ -26,11 +30,24 @@ export default function Navbar() {
     : '?';
 
   return (
-    <header className="flex h-16 shrink-0 items-center justify-between gap-2 border-b border-slate-200/80 bg-white px-3 shadow-sm sm:gap-4 sm:px-6">
-      <div className="flex min-w-0 items-center gap-3">
-        <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-white p-1.5 shadow-sm ring-1 ring-slate-200">
-          <img src="/logo_asecna.png" alt="" className="h-full w-full object-contain" />
-        </div>
+    <header className="relative z-30 flex h-16 shrink-0 items-center justify-between gap-2 border-b border-slate-200/80 bg-white px-3 shadow-md shadow-slate-900/10 sm:gap-4 sm:px-6">
+      <div className="flex min-w-0 items-center gap-2 sm:gap-3">
+        <button
+          type="button"
+          onClick={onMenuClick}
+          aria-label="Ouvrir le menu"
+          className="rounded-lg p-2 text-asecna-bleu transition-colors hover:bg-slate-100 focus:outline-none focus-visible:ring-2 focus-visible:ring-asecna-bleu/30 md:hidden"
+        >
+          <IconeMenu />
+        </button>
+        <Link
+          to="/dashboard"
+          aria-label="Aller au tableau de bord"
+          title="Tableau de bord"
+          className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-white p-1.5 shadow-sm ring-1 ring-slate-200 transition hover:ring-asecna-bleu/40 focus:outline-none focus-visible:ring-2 focus-visible:ring-asecna-bleu/50"
+        >
+          <img src="/logo_asecna.png" alt="" className="h-10 w-10 object-contain" />
+        </Link>
         <div className="min-w-0">
           <p className="truncate text-sm font-semibold tracking-tight text-slate-900">
             RSI <span className="hidden sm:inline">— ASECNA Madagascar</span>
@@ -76,6 +93,26 @@ export default function Navbar() {
         </button>
       </div>
     </header>
+  );
+}
+
+function IconeMenu() {
+  return (
+    <svg
+      aria-hidden="true"
+      width="20"
+      height="20"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    >
+      <path d="M4 6h16" />
+      <path d="M4 12h16" />
+      <path d="M4 18h16" />
+    </svg>
   );
 }
 

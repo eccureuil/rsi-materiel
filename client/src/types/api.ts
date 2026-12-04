@@ -188,7 +188,6 @@ export interface Piece {
 }
 
 export interface PieceInput {
-  ref_piece: string;
   designation: string;
   quantite_en_stock?: number;
   seuil_minimum?: number;

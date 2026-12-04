@@ -125,8 +125,8 @@ export default function HistoriqueMaterielPage() {
 
   return (
     <div className="space-y-4">
-      <div className="flex items-center justify-between">
-        <div className="flex items-center gap-3">
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <div className="flex min-w-0 flex-wrap items-center gap-3">
           <Link to="/materiels" className="btn-secondary">Retour</Link>
           <h1 className="text-2xl font-semibold text-slate-900">
             Historique {code ? `- ${code}` : ''}
@@ -161,7 +161,7 @@ export default function HistoriqueMaterielPage() {
       )}
 
       {s && (
-        <div className="grid grid-cols-2 gap-3 md:grid-cols-4 lg:grid-cols-7">
+        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 md:grid-cols-4 lg:grid-cols-7">
           <CarteSynth label="Mouvements" valeur={s.nb_mouvements} />
           <CarteSynth label="Pannes" valeur={s.nb_incidents} accent="text-amber-700" />
           <CarteSynth label="Pannes ouvertes" valeur={s.nb_incidents_ouverts} accent={s.nb_incidents_ouverts > 0 ? 'text-red-700' : undefined} />

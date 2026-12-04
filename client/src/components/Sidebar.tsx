@@ -17,6 +17,11 @@ interface Section {
   liens: Lien[];
 }
 
+interface Props {
+  ouvert: boolean;
+  onFermer: () => void;
+}
+
 const sections: Section[] = [
   {
     titre: 'Pilotage',
@@ -49,7 +54,7 @@ const sections: Section[] = [
   },
 ];
 
-export default function Sidebar() {
+export default function Sidebar({ ouvert, onFermer }: Props) {
   const { hasRole } = useAuth();
   const estAdmin = hasRole('ADMINISTRATEUR');
   const location = useLocation();
@@ -85,60 +90,103 @@ export default function Sidebar() {
     };
   }, [location.pathname]);
 
-  return (
-    <aside className="w-64 shrink-0 overflow-y-auto border-r border-slate-200/80 bg-white">
-      <nav aria-label="Navigation principale" className="flex flex-col gap-5 p-3">
-        {sections.map((section) => {
-          const liensVisibles = section.liens.filter((lien) => !lien.adminSeulement || estAdmin);
-          if (liensVisibles.length === 0) return null;
+  useEffect(() => {
+    if (!ouvert) return;
+    const debordementPrecedent = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    const surTouche = (evenement: KeyboardEvent) => {
+      if (evenement.key === 'Escape') onFermer();
+    };
+    window.addEventListener('keydown', surTouche);
+    return () => {
+      document.body.style.overflow = debordementPrecedent;
+      window.removeEventListener('keydown', surTouche);
+    };
+  }, [ouvert, onFermer]);
 
-          return (
-            <div key={section.titre}>
-              <p className="mb-1.5 px-3 text-[11px] font-semibold uppercase tracking-wider text-slate-400">
-                {section.titre}
-              </p>
-              <div className="flex flex-col gap-1">
-                {liensVisibles.map(({ to, label, Icone }) => (
-                  <NavLink
-                    key={to}
-                    to={to}
-                    className={({ isActive }) =>
-                      `group flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-asecna-bleu/30 ${
-                        isActive
-                          ? 'bg-asecna-bleu text-white shadow-sm'
-                          : 'text-slate-600 hover:bg-slate-100 hover:text-asecna-bleu'
-                      }`
-                    }
-                  >
-                    {({ isActive }) => (
-                      <>
-                        <Icone />
-                        <span className="truncate">{label}</span>
-                        {to === '/interventions' && (
-                          <CompteurMenu
-                            total={interventionsEnCours}
-                            titre={`${interventionsEnCours} intervention(s) en cours`}
-                            actif={isActive}
-                          />
-                        )}
-                        {to === '/stock' && (
-                          <CompteurMenu
-                            total={piecesEnAlerte}
-                            titre={`${piecesEnAlerte} pièce(s) en alerte`}
-                            actif={isActive}
-                            danger
-                          />
-                        )}
-                      </>
-                    )}
-                  </NavLink>
-                ))}
+  return (
+    <>
+      {ouvert && (
+        <div
+          className="fixed inset-0 z-40 bg-slate-950/50 backdrop-blur-sm md:hidden"
+          onClick={onFermer}
+          aria-hidden="true"
+        />
+      )}
+      <aside
+        className={`fixed inset-y-0 left-0 z-50 flex w-72 max-w-[85vw] shrink-0 flex-col border-r border-white/10 bg-linear-to-b from-[#052c58] via-asecna-bleu to-[#01203d] text-blue-100 shadow-2xl shadow-slate-950/20 transition-transform duration-300 ease-out md:static md:z-auto md:w-64 md:max-w-none md:translate-x-0 md:shadow-none ${
+          ouvert ? 'translate-x-0' : '-translate-x-full'
+        }`}
+      >
+        <div className="flex h-16 shrink-0 items-center justify-between border-b border-white/10 px-4 md:hidden">
+          <span className="text-sm font-semibold tracking-wide text-white">Navigation</span>
+          <button
+            type="button"
+            onClick={onFermer}
+            aria-label="Fermer le menu"
+            className="rounded-lg p-2 text-blue-100 transition-colors hover:bg-white/10 hover:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-asecna-or"
+          >
+            <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+              <path d="M18 6 6 18" />
+              <path d="m6 6 12 12" />
+            </svg>
+          </button>
+        </div>
+
+        <nav aria-label="Navigation principale" className="flex flex-1 flex-col gap-5 overflow-y-auto p-3">
+          {sections.map((section) => {
+            const liensVisibles = section.liens.filter((lien) => !lien.adminSeulement || estAdmin);
+            if (liensVisibles.length === 0) return null;
+
+            return (
+              <div key={section.titre}>
+                <p className="mb-1.5 px-3 text-[11px] font-semibold uppercase tracking-wider text-sky-300/70">
+                  {section.titre}
+                </p>
+                <div className="flex flex-col gap-1">
+                  {liensVisibles.map(({ to, label, Icone }) => (
+                    <NavLink
+                      key={to}
+                      to={to}
+                      onClick={onFermer}
+                      className={({ isActive }) =>
+                        `group relative flex min-w-0 items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-asecna-or/60 before:absolute before:left-0 before:top-1/2 before:h-6 before:w-1 before:-translate-y-1/2 before:rounded-r-full before:content-[''] ${
+                          isActive
+                            ? 'bg-white/15 text-white shadow-sm ring-1 ring-inset ring-white/15 before:bg-asecna-or'
+                            : 'text-blue-100/80 before:bg-transparent hover:bg-white/10 hover:text-white'
+                        }`
+                      }
+                    >
+                      {({ isActive }) => (
+                        <>
+                          <Icone />
+                          <span className="truncate">{label}</span>
+                          {to === '/interventions' && (
+                            <CompteurMenu
+                              total={interventionsEnCours}
+                              titre={`${interventionsEnCours} intervention(s) en cours`}
+                              actif={isActive}
+                            />
+                          )}
+                          {to === '/stock' && (
+                            <CompteurMenu
+                              total={piecesEnAlerte}
+                              titre={`${piecesEnAlerte} pièce(s) en alerte`}
+                              actif={isActive}
+                              danger
+                            />
+                          )}
+                        </>
+                      )}
+                    </NavLink>
+                  ))}
+                </div>
               </div>
-            </div>
-          );
-        })}
-      </nav>
-    </aside>
+            );
+          })}
+        </nav>
+      </aside>
+    </>
   );
 }
 
@@ -157,7 +205,11 @@ function CompteurMenu({
   return (
     <span
       className={`ml-auto shrink-0 rounded-full px-2 py-0.5 text-xs font-semibold ${
-        actif ? 'bg-white/20 text-white' : danger ? 'bg-rose-100 text-rose-800' : 'bg-amber-100 text-amber-800'
+        actif
+          ? 'bg-white/20 text-white'
+          : danger
+            ? 'bg-rose-400/20 text-rose-100 ring-1 ring-rose-300/20'
+            : 'bg-amber-400/20 text-amber-100 ring-1 ring-amber-300/20'
       }`}
       title={titre}
     >

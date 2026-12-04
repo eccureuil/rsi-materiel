@@ -63,12 +63,18 @@ export class StockRepository {
     return res.rows[0] ?? null;
   }
 
-  async create(dto: CreatePieceDto): Promise<void> {
-    await pool.query(
+  async create(dto: CreatePieceDto): Promise<string> {
+    const res = await pool.query<{ ref_piece: string }>(
       `INSERT INTO pieces_detachees (ref_piece, designation, quantite_en_stock, seuil_minimum)
-       VALUES ($1, $2, $3, $4)`,
-      [dto.ref_piece, dto.designation, dto.quantite_en_stock, dto.seuil_minimum],
+       VALUES ('PIE-' || to_char(CURRENT_DATE, 'YYYY') || '-' ||
+               lpad(nextval('seq_ref_piece')::text, 5, '0'),
+               $1, $2, $3)
+       RETURNING ref_piece`,
+      [dto.designation, dto.quantite_en_stock, dto.seuil_minimum],
     );
+    const row = res.rows[0];
+    if (!row) throw new Error('Insertion de la pièce sans retour.');
+    return row.ref_piece;
   }
 
   async update(ref: string, dto: UpdatePieceDto): Promise<boolean> {

@@ -33,10 +33,6 @@ export const imputationParamSchema = z.object({
 });
 
 export const createPieceSchema = z.object({
-  ref_piece: z
-    .string()
-    .trim()
-    .regex(/^[A-Za-z0-9._-]{1,30}$/, 'Référence invalide : 1 à 30 caractères (lettres, chiffres, . _ -).'),
   designation: z.string().trim().min(1, 'La désignation est requise.').max(100),
   // RG_STOCK_01 : jamais de quantité négative
   quantite_en_stock: z.number().int().min(0, 'La quantité en stock ne peut pas être négative.').max(QUANTITE_MAX).default(0),
